@@ -1,0 +1,247 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Kanit", sans-serif;
+  background: linear-gradient(135deg, #eef2f5 0%, #c9d6ff 100%);
+  color: #333;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#loginSection,
+#queueSection {
+  background-color: rgba(255, 255, 255, 0.95);
+  width: 100%;
+  max-width: 550px;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+h2,
+h3 {
+  color: #2c3e50;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 24px;
+  color: #4361ee;
+}
+
+h3 {
+  margin-top: 50px;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 16px;
+  background-color: #f8fafc;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+  background-color: #fff;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+#loginBtn,
+#addBtn {
+  background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+  color: white;
+  width: 100%;
+  font-size: 17px;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+#loginBtn:hover,
+#addBtn:hover {
+  background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+}
+
+#logoutBtn {
+  background-color: transparent;
+  color: #e74c3c;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  float: right;
+  margin-top: -10px;
+}
+
+#logoutBtn:hover {
+  background-color: #fdf2f2;
+  border-color: #fac5c5;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 25px;
+}
+
+li {
+  background: #ffffff;
+  margin-bottom: 15px;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+li:hover {
+  border-color: #e2e8f0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+  background-color: #fafbfc;
+}
+
+li div {
+  display: flex;
+  gap: 10px;
+}
+
+li button {
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+li button:first-of-type {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  color: white;
+}
+
+li button:first-of-type:hover {
+  background: linear-gradient(135deg, #388e3c 0%, #4caf50 100%);
+}
+
+li button:last-of-type {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+}
+li button:last-of-type:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+}
+
+.user-info {
+  background: linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%);
+  padding: 15px 20px;
+  border-radius: 15px;
+  color: #0369a1;
+  font-weight: 400;
+  margin-bottom: 25px;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.user-info b {
+  font-weight: 500;
+  color: #0284c7;
+}
+
+/* .container {
+  background-color: white;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#add-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.update-btn {
+  background-color: #ffc107;
+  color: black;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.button-group button {
+  margin-left: 5px;
+} */

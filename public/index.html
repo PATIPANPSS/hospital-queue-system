@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ระบบจัดการคิวผู้ป่วย</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loginSection">
+      <h2>ล็อกอินพนักงาน 🏥</h2>
+      <input
+        type="text"
+        id="usernameInput"
+        placeholder="รหัสพนักงาน (เช่น nurse01)"
+      /><br /><br />
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="รหัสผ่าน"
+      /><br /><br />
+      <button id="loginBtn">เข้าสู่ระบบ</button>
+      <p id="loginError" style="color: red; display: none">
+        ชื่อผู้ใช้ หรือ รหัสผ่านไม่ถูกต้อง!
+      </p>
+    </div>
+
+    <div id="queueSection" style="display: none">
+      <p class="user-info">
+        👨‍⚕️ ผู้ปฏิบัติงาน: <b id="welcomeName">-</b> (ตำแหน่ง:
+        <b id="userRole">-</b>)
+      </p>
+      <button id="logoutBtn">ออกจากระบบ</button>
+      <hr />
+
+      <h2>🏥 ระบบจัดการคิวหน้าห้องตรวจ</h2>
+      <div>
+        <input
+          type="text"
+          id="patientName"
+          placeholder="ชื่อ-นามสกุล ผู้ป่วย"
+        />
+        <button id="addBtn">เพิ่มคิว</button>
+      </div>
+      <h3>📋 คิวรอตรวจวันนี้</h3>
+      <ul id="queueList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
