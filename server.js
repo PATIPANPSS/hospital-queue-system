@@ -1,16 +1,18 @@
-require('dotenv').config();
+require("dotenv").config();
 
 const express = require("express");
 const mysql = require("mysql2");
-const path = require('path');
+const path = require("path");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-const dbName = process.env.DB_NAME
+const dbName = process.env.DB_NAME;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, "public")));
 
 const db = mysql.createConnection({
   host: process.env.DB_HOST,
@@ -28,6 +30,24 @@ db.connect(function (err) {
   console.log(`เชื่อมต่อฐานข้อมูล ${dbName} สำเร็จ`);
 });
 
+function authenticateToken(req, res, next) {
+  const authHeader = req.headers["authorization"];
+  const token = authHeader && authHeader.split(" ")[1];
+
+  if (token == null) {
+    return res.status(401).json({ error: "ไม่อนุญาตให้เข้าใช้งาน" });
+  }
+
+  jwt.verify(token, process.env.JWT_SECRET, function (err, user) {
+    if (err) {
+      return res.status(403).json({ error: "บัตรปลอม หรือ บัตรหมดอายุแล้ว!" });
+    }
+
+    req.user = user;
+    next();
+  });
+}
+
 app.get("/api/patients", function (req, res) {
   db.query("SELECT * FROM patients", function (err, results) {
     if (err) {
@@ -38,7 +58,7 @@ app.get("/api/patients", function (req, res) {
   });
 });
 
-app.post("/api/patients", function (req, res) {
+app.post("/api/patients", authenticateToken, function (req, res) {
   const newPatientName = req.body.name;
 
   const sqlQuery = "INSERT INTO patients (name, status) VALUES (?, ?)";
@@ -55,7 +75,7 @@ app.post("/api/patients", function (req, res) {
   });
 });
 
-app.delete("/api/patients/:id", function (req, res) {
+app.delete("/api/patients/:id", authenticateToken, function (req, res) {
   const targetId = parseInt(req.params.id);
 
   const sqlQuery = "DELETE FROM patients WHERE id = ?";
@@ -94,31 +114,69 @@ app.put("/api/patients/:id", function (req, res) {
   });
 });
 
-app.post('/api/login', function(req, res){
+app.post("/api/register", async function (req, res) {
+  const { username, password, name, role } = req.body;
+
+  try {
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const sqlQuery =
+      "INSERT INTO users (username, password, name, role) VALUES (?, ?, ?, ?)";
+
+    db.query(
+      sqlQuery,
+      [username, hashedPassword, name, role],
+      function (err, results) {
+        if (err) {
+          console.log(err);
+          return res.status(500).json({ error: "เพิ่มพนักงานล้มเหลว" });
+        }
+        res.json({ message: "เพิ่มพนักงานใหม่เรียบร้อย" });
+      },
+    );
+  } catch (err) {
+    res.status(500).json({ error: "ระบบมีปัญหา" });
+  }
+});
+
+app.post("/api/login", async function (req, res) {
   const loginUsername = req.body.username;
   const loginPassword = req.body.password;
 
-  const sqlQuery = 'SELECT * FROM users WHERE username = ?';
-  
-  db.query(sqlQuery, [loginUsername], function(err, results){
-    if(err){
-      return res.status(500).json({ err: 'เซิร์ฟเวอร์มีปัญา'});
+  const sqlQuery = "SELECT * FROM users WHERE username = ?";
+
+  db.query(sqlQuery, [loginUsername], async function (err, results) {
+    if (err) {
+      return res.status(500).json({ err: "เซิร์ฟเวอร์มีปัญา" });
     }
 
-    if(results.length > 0){
+    if (results.length > 0) {
       const foundUser = results[0];
 
-      if(foundUser.password === loginPassword){
-        res.json({
-          message: 'เข้าสู่ระบบสำเร็จ',
-          name: foundUser.name,
-          role: foundUser.role
+      const isMatch = await bcrypt.compare(loginPassword, foundUser.password);
+
+      if (isMatch) {
+        const payloadData = {
+          id: foundUser.id,
+          username: foundUser.username,
+          role: foundUser.role,
+        };
+
+        const token = jwt.sign(payloadData, process.env.JWT_SECRET, {
+          expiresIn: "1h",
         });
-      }else{
-        res.status(401).json({error: 'รหัสผ่านไม่ถูกต้อง'});
+
+        res.json({
+          message: "เข้าสู่ระบบสำเร็จ",
+          name: foundUser.name,
+          role: foundUser.role,
+          token: token,
+        });
+      } else {
+        res.status(401).json({ error: "รหัสผ่านไม่ถูกต้อง" });
       }
-    }else{
-      res.status(404).json({error: 'ไม่พบชื่อผู้ใช้งาน'});
+    } else {
+      res.status(404).json({ error: "ไม่พบชื่อผู้ใช้งาน" });
     }
   });
 });
